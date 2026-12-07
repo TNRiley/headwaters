@@ -1,46 +1,69 @@
 {
-  "checked": "2026-11-30T22:41:17+00:00",
+  "checked": "2026-12-07T22:56:40+00:00",
   "probe_version": 1,
   "summary": {
-    "ok": 96,
-    "fail": 6,
+    "ok": 94,
+    "fail": 8,
     "expected_fail": 9
   },
   "changes": [
     {
-      "source": "montgomery-county-gis",
-      "probe": "metro-stations",
+      "source": "datacite-re3data",
+      "probe": "re3data-list",
       "change": "broke",
       "from": "ok",
       "to": "failing",
-      "detail": "body missing 'NAME'"
+      "detail": "status None, wanted [200, 206]; body missing '<repository>'"
     },
     {
-      "source": "montgomery-county-gis",
-      "probe": "services-root",
+      "source": "gdelt",
+      "probe": "artlist",
+      "change": "recovered",
+      "from": "throttled",
+      "to": "ok",
+      "detail": "status 200"
+    },
+    {
+      "source": "overpass",
+      "probe": "small-bbox",
       "change": "broke",
-      "from": "ok",
+      "from": "throttled",
       "to": "failing",
-      "detail": "body missing 'folders'; body missing 'General'"
+      "detail": "status None, wanted [200, 206]; body missing 'generator'; body missing 'osm3s'"
+    },
+    {
+      "source": "overpass",
+      "probe": "status",
+      "change": "broke",
+      "from": "throttled",
+      "to": "failing",
+      "detail": "status None, wanted [200, 206]; body missing 'Rate limit'"
+    },
+    {
+      "source": "socrata-portals",
+      "probe": "soql-query",
+      "change": "throttled",
+      "from": "ok",
+      "to": "throttled",
+      "detail": "status 503, wanted [200, 206]; body missing 'primary_type'"
     },
     {
       "source": "wikimedia-pageviews",
       "probe": "top-articles",
-      "change": "recovered",
-      "from": "failing",
-      "to": "ok",
-      "detail": "status 200"
+      "change": "broke",
+      "from": "ok",
+      "to": "failing",
+      "detail": "status 404, wanted [200, 206]; body missing 'articles'"
     }
   ],
   "results": {
     "apple-review-rss": {
       "reviews-page1": {
         "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=375380948/sortby=mostrecent/json",
-        "checked": "2026-11-30T22:37:01+00:00",
+        "checked": "2026-12-07T22:52:38+00:00",
         "status": 200,
         "content_type": "text/javascript; charset=UTF-8",
-        "length_header": "38752",
-        "ms": 480,
+        "ms": 332,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -49,11 +72,11 @@
     "arxiv": {
       "query": {
         "url": "https://export.arxiv.org/api/query?search_query=cat:stat.AP&max_results=1",
-        "checked": "2026-11-30T22:37:02+00:00",
+        "checked": "2026-12-07T22:52:39+00:00",
         "status": 206,
         "content_type": "application/atom+xml; charset=utf-8",
         "length_header": "bytes 0-1992/1993",
-        "ms": 277,
+        "ms": 488,
         "bytes_read": 1993,
         "ok": true,
         "known_broken": null
@@ -62,22 +85,22 @@
     "aws-open-data-registry": {
       "dataset-yaml": {
         "url": "https://raw.githubusercontent.com/awslabs/open-data-registry/main/datasets/noaa-ghcn.yaml",
-        "checked": "2026-11-30T22:37:03+00:00",
+        "checked": "2026-12-07T22:52:39+00:00",
         "status": 206,
         "content_type": "text/plain; charset=utf-8",
         "length_header": "bytes 0-4095/4821",
-        "ms": 247,
+        "ms": 108,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "registry-index": {
         "url": "https://api.github.com/repos/awslabs/open-data-registry/contents/datasets?per_page=1",
-        "checked": "2026-11-30T22:37:03+00:00",
+        "checked": "2026-12-07T22:52:40+00:00",
         "status": 206,
         "content_type": "application/json; charset=utf-8",
-        "length_header": "bytes 0-4095/937462",
-        "ms": 163,
+        "length_header": "bytes 0-4095/937378",
+        "ms": 193,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -86,7 +109,7 @@
     "census-acs": {
       "acs5-keyless": {
         "url": "https://api.census.gov/data/2023/acs/acs5?get=NAME,B01001_001E&for=state:24",
-        "checked": "2026-11-30T22:37:04+00:00",
+        "checked": "2026-12-07T22:52:40+00:00",
         "status": 206,
         "content_type": "text/html",
         "length_header": "bytes 0-4095/8531",
@@ -101,11 +124,11 @@
       },
       "variable-metadata": {
         "url": "https://api.census.gov/data/2023/acs/acs5/variables.json",
-        "checked": "2026-11-30T22:37:06+00:00",
+        "checked": "2026-12-07T22:52:42+00:00",
         "status": 200,
         "content_type": "application/json;charset=utf-8",
         "length_header": "10457748",
-        "ms": 106,
+        "ms": 154,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -114,23 +137,23 @@
     "congress-gov": {
       "bill-list-demo-key": {
         "url": "https://api.congress.gov/v3/bill?api_key=DEMO_KEY&limit=1",
-        "checked": "2026-11-30T22:37:06+00:00",
+        "checked": "2026-12-07T22:52:43+00:00",
         "status": 206,
         "content_type": "application/json",
         "length_header": "bytes 0-1110/1111",
-        "ms": 234,
+        "ms": 362,
         "bytes_read": 1111,
         "ok": true,
         "known_broken": null
       },
       "member-list-demo-key": {
         "url": "https://api.congress.gov/v3/member?api_key=DEMO_KEY&limit=1",
-        "checked": "2026-11-30T22:37:08+00:00",
+        "checked": "2026-12-07T22:52:44+00:00",
         "status": 206,
         "content_type": "application/json",
-        "length_header": "bytes 0-756/757",
-        "ms": 89,
-        "bytes_read": 757,
+        "length_header": "bytes 0-1003/1004",
+        "ms": 46,
+        "bytes_read": 1004,
         "ok": true,
         "known_broken": null
       }
@@ -138,20 +161,20 @@
     "crossref": {
       "works-query": {
         "url": "https://api.crossref.org/works?query.bibliographic=retraction&rows=1&mailto=tnril@users.noreply.github.com",
-        "checked": "2026-11-30T22:37:08+00:00",
+        "checked": "2026-12-07T22:52:45+00:00",
         "status": 200,
         "content_type": "application/json",
-        "ms": 405,
-        "bytes_read": 1165,
+        "ms": 227,
+        "bytes_read": 1164,
         "ok": true,
         "known_broken": null
       },
       "single-doi": {
         "url": "https://api.crossref.org/works/10.1038/s41597-023-02462-y?mailto=tnril@users.noreply.github.com",
-        "checked": "2026-11-30T22:37:10+00:00",
+        "checked": "2026-12-07T22:52:47+00:00",
         "status": 200,
         "content_type": "application/json",
-        "ms": 390,
+        "ms": 199,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -160,10 +183,10 @@
     "data-gov": {
       "ckan-package-search": {
         "url": "https://catalog.data.gov/api/3/action/package_search?q=climate&rows=1",
-        "checked": "2026-11-30T22:37:11+00:00",
+        "checked": "2026-12-07T22:52:47+00:00",
         "status": 404,
         "content_type": "application/json",
-        "ms": 128,
+        "ms": 1253,
         "bytes_read": 36,
         "ok": false,
         "why": [
@@ -175,10 +198,10 @@
       },
       "gsa-proxy": {
         "url": "https://api.gsa.gov/technology/datagov/v3/action/package_search?q=climate&rows=1",
-        "checked": "2026-11-30T22:37:11+00:00",
+        "checked": "2026-12-07T22:52:49+00:00",
         "status": 403,
         "content_type": "application/json",
-        "ms": 180,
+        "ms": 24,
         "bytes_read": 128,
         "ok": true,
         "known_broken": null
@@ -187,10 +210,10 @@
     "data-is-plural": {
       "archive-csv": {
         "url": "https://docs.google.com/spreadsheets/d/1wZhPLMCHKJvwOkP4juclhjFgqIY8fQFMemwKL2c64vk/export?format=csv&gid=0",
-        "checked": "2026-11-30T22:37:12+00:00",
+        "checked": "2026-12-07T22:52:49+00:00",
         "status": 200,
         "content_type": "text/csv; charset=utf-8",
-        "ms": 595,
+        "ms": 469,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -199,21 +222,26 @@
     "datacite-re3data": {
       "re3data-list": {
         "url": "https://www.re3data.org/api/v1/repositories",
-        "checked": "2026-11-30T22:37:13+00:00",
-        "status": 200,
-        "content_type": "text/xml; charset=UTF-8",
-        "ms": 2382,
-        "bytes_read": 4096,
-        "ok": true,
+        "checked": "2026-12-07T22:52:50+00:00",
+        "status": null,
+        "error": "URLError: <urlopen error timed out>",
+        "ms": 30240,
+        "bytes_read": 0,
+        "ok": false,
+        "why": [
+          "status None, wanted [200, 206]",
+          "body missing '<repository>'"
+        ],
+        "preview": "",
         "known_broken": null
       },
       "datacite-dois": {
         "url": "https://api.datacite.org/dois?query=sea+level&page[size]=1",
-        "checked": "2026-11-30T22:37:15+00:00",
+        "checked": "2026-12-07T22:53:20+00:00",
         "status": 200,
         "content_type": "application/json; charset=utf-8",
-        "ms": 882,
-        "bytes_read": 4096,
+        "ms": 607,
+        "bytes_read": 3301,
         "ok": true,
         "known_broken": null
       }
@@ -221,20 +249,20 @@
     "europe-pmc": {
       "search": {
         "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=malaria&format=json&pageSize=1",
-        "checked": "2026-11-30T22:37:16+00:00",
+        "checked": "2026-12-07T22:53:21+00:00",
         "status": 200,
         "content_type": "application/json;charset=UTF-8",
-        "ms": 1047,
-        "bytes_read": 1228,
+        "ms": 671,
+        "bytes_read": 1756,
         "ok": true,
         "known_broken": null
       },
       "citations": {
         "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23245604/citations?format=json&pageSize=1",
-        "checked": "2026-11-30T22:37:19+00:00",
+        "checked": "2026-12-07T22:53:23+00:00",
         "status": 200,
         "content_type": "application/json;charset=UTF-8",
-        "ms": 9876,
+        "ms": 3595,
         "bytes_read": 514,
         "ok": true,
         "known_broken": null
@@ -243,21 +271,21 @@
     "eurostat": {
       "statistics-json": {
         "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?format=JSON&geo=DE&time=2022&na_item=B1GQ&unit=CP_MEUR",
-        "checked": "2026-11-30T22:37:29+00:00",
+        "checked": "2026-12-07T22:53:27+00:00",
         "status": 200,
         "content_type": "application/json",
-        "length_header": "2913",
-        "ms": 1009,
+        "ms": 652,
         "bytes_read": 2913,
         "ok": true,
         "known_broken": null
       },
       "catalogue-toc": {
         "url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en",
-        "checked": "2026-11-30T22:37:32+00:00",
-        "status": 200,
+        "checked": "2026-12-07T22:53:29+00:00",
+        "status": 206,
         "content_type": "text/plain;charset=UTF-8",
-        "ms": 520,
+        "length_header": "bytes 0-4095/1995645",
+        "ms": 488,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -266,22 +294,22 @@
     "federal-register": {
       "documents": {
         "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1",
-        "checked": "2026-11-30T22:37:33+00:00",
+        "checked": "2026-12-07T22:53:30+00:00",
         "status": 206,
         "content_type": "application/json; charset=utf-8",
-        "length_header": "bytes 0-2504/2505",
-        "ms": 243,
-        "bytes_read": 2505,
+        "length_header": "bytes 0-2095/2096",
+        "ms": 238,
+        "bytes_read": 2096,
         "ok": true,
         "known_broken": null
       },
       "agency-filter": {
         "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1&conditions[agencies][]=national-oceanic-and-atmospheric-administration&conditions[publication_date][gte]=2025-01-01&conditions[publication_date][lte]=2025-01-31",
-        "checked": "2026-11-30T22:37:34+00:00",
+        "checked": "2026-12-07T22:53:32+00:00",
         "status": 206,
         "content_type": "application/json; charset=utf-8",
         "length_header": "bytes 0-1932/1933",
-        "ms": 254,
+        "ms": 255,
         "bytes_read": 1933,
         "ok": true,
         "known_broken": null
@@ -290,21 +318,21 @@
     "fred": {
       "fredgraph-csv-keyless": {
         "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2020-01-01&coed=2020-06-01",
-        "checked": "2026-11-30T22:37:35+00:00",
+        "checked": "2026-12-07T22:53:32+00:00",
         "status": 206,
         "content_type": "application/csv",
         "length_header": "bytes 0-116/117",
-        "ms": 649,
+        "ms": 494,
         "bytes_read": 117,
         "ok": true,
         "known_broken": null
       },
       "api-keyless-refused": {
         "url": "https://api.stlouisfed.org/fred/series?series_id=GNPCA&file_type=json",
-        "checked": "2026-11-30T22:37:36+00:00",
+        "checked": "2026-12-07T22:53:33+00:00",
         "status": 400,
         "content_type": "application/json; charset=UTF-8",
-        "ms": 374,
+        "ms": 251,
         "bytes_read": 162,
         "ok": true,
         "known_broken": null
@@ -313,22 +341,22 @@
     "gbif": {
       "occurrence-search": {
         "url": "https://api.gbif.org/v1/occurrence/search?q=Quercus&limit=1",
-        "checked": "2026-11-30T22:37:36+00:00",
+        "checked": "2026-12-07T22:53:34+00:00",
         "status": 206,
         "content_type": "application/json",
         "length_header": "bytes 0-4095/5174",
-        "ms": 766,
+        "ms": 661,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "species-match": {
         "url": "https://api.gbif.org/v1/species/match?name=Quercus%20alba",
-        "checked": "2026-11-30T22:37:39+00:00",
+        "checked": "2026-12-07T22:53:36+00:00",
         "status": 206,
         "content_type": "application/json",
-        "length_header": "bytes 0-4095/*",
-        "ms": 518,
+        "length_header": "bytes 0-430/431",
+        "ms": 537,
         "bytes_read": 431,
         "ok": true,
         "known_broken": null
@@ -337,10 +365,10 @@
     "gdelt": {
       "timeline-tone": {
         "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22sea%20level%22&mode=timelinetone&format=json&timespan=1w",
-        "checked": "2026-11-30T22:37:40+00:00",
+        "checked": "2026-12-07T22:53:37+00:00",
         "status": 429,
         "content_type": "",
-        "ms": 11414,
+        "ms": 8162,
         "bytes_read": 444,
         "ok": false,
         "why": [
@@ -352,38 +380,33 @@
       },
       "artlist": {
         "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=flooding&mode=artlist&format=json&maxrecords=2",
-        "checked": "2026-11-30T22:38:03+00:00",
-        "status": 429,
-        "content_type": "",
-        "ms": 11570,
-        "bytes_read": 444,
-        "ok": false,
-        "why": [
-          "status 429, wanted [200, 206]",
-          "body missing 'articles'"
-        ],
-        "preview": "Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the-new-web-ngrams-dataset-to-find-relevant-coverage/. For trend analysis, please s",
+        "checked": "2026-12-07T22:53:57+00:00",
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "ms": 11502,
+        "bytes_read": 917,
+        "ok": true,
         "known_broken": null
       }
     },
     "ghcn-daily": {
       "station-csv": {
         "url": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/USW00013743.csv",
-        "checked": "2026-11-30T22:38:15+00:00",
+        "checked": "2026-12-07T22:54:09+00:00",
         "status": 206,
         "content_type": "text/csv",
-        "length_header": "bytes 0-4095/12429717",
-        "ms": 363,
+        "length_header": "bytes 0-4095/12433529",
+        "ms": 503,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "legacy-pub-path": {
         "url": "https://www.ncei.noaa.gov/pub/data/ghcnd/ghcnd-stations.txt",
-        "checked": "2026-11-30T22:38:17+00:00",
+        "checked": "2026-12-07T22:54:11+00:00",
         "status": 404,
         "content_type": "text/html; charset=iso-8859-1",
-        "ms": 278,
+        "ms": 323,
         "bytes_read": 196,
         "ok": false,
         "why": [
@@ -397,22 +420,22 @@
     "ghcn-stations-inventory": {
       "stations": {
         "url": "https://noaa-ghcn-pds.s3.amazonaws.com/ghcnd-stations.txt",
-        "checked": "2026-11-30T22:38:17+00:00",
+        "checked": "2026-12-07T22:54:11+00:00",
         "status": 206,
         "content_type": "application/octet-stream",
         "length_header": "bytes 0-4095/11441526",
-        "ms": 318,
+        "ms": 227,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "inventory": {
         "url": "https://noaa-ghcn-pds.s3.amazonaws.com/ghcnd-inventory.txt",
-        "checked": "2026-11-30T22:38:19+00:00",
+        "checked": "2026-12-07T22:54:13+00:00",
         "status": 206,
         "content_type": "application/octet-stream",
-        "length_header": "bytes 0-4095/36407482",
-        "ms": 252,
+        "length_header": "bytes 0-4095/36415532",
+        "ms": 229,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -421,33 +444,33 @@
     "github-api": {
       "repo": {
         "url": "https://api.github.com/repos/rfordatascience/tidytuesday",
-        "checked": "2026-11-30T22:38:20+00:00",
+        "checked": "2026-12-07T22:54:14+00:00",
         "status": 206,
         "content_type": "application/json; charset=utf-8",
         "length_header": "bytes 0-6822/6823",
-        "ms": 198,
+        "ms": 232,
         "bytes_read": 6823,
         "ok": true,
         "known_broken": null
       },
       "contents": {
         "url": "https://api.github.com/repos/awslabs/open-data-registry/contents/datasets?per_page=1",
-        "checked": "2026-11-30T22:38:21+00:00",
+        "checked": "2026-12-07T22:54:15+00:00",
         "status": 206,
         "content_type": "application/json; charset=utf-8",
-        "length_header": "bytes 0-4095/937462",
-        "ms": 26,
+        "length_header": "bytes 0-4095/937378",
+        "ms": 186,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "git-tree": {
         "url": "https://api.github.com/repos/awslabs/open-data-registry/git/trees/main?recursive=1",
-        "checked": "2026-11-30T22:38:23+00:00",
+        "checked": "2026-12-07T22:54:17+00:00",
         "status": 206,
         "content_type": "application/json; charset=utf-8",
         "length_header": "bytes 0-8191/*",
-        "ms": 169,
+        "ms": 253,
         "bytes_read": 8192,
         "ok": true,
         "known_broken": null
@@ -456,20 +479,20 @@
     "google-play": {
       "search-html": {
         "url": "https://play.google.com/store/search?q=tennis&c=apps&hl=en&gl=us",
-        "checked": "2026-11-30T22:38:23+00:00",
+        "checked": "2026-12-07T22:54:18+00:00",
         "status": 200,
         "content_type": "text/html; charset=utf-8",
-        "ms": 306,
+        "ms": 249,
         "bytes_read": 1150000,
         "ok": true,
         "known_broken": null
       },
       "listing-page": {
         "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.maps&hl=en&gl=us",
-        "checked": "2026-11-30T22:38:27+00:00",
+        "checked": "2026-12-07T22:54:21+00:00",
         "status": 200,
         "content_type": "text/html; charset=utf-8",
-        "ms": 133,
+        "ms": 121,
         "bytes_read": 1200000,
         "ok": true,
         "known_broken": null
@@ -478,23 +501,23 @@
     "hn-algolia": {
       "search": {
         "url": "https://hn.algolia.com/api/v1/search?query=open%20data&hitsPerPage=1",
-        "checked": "2026-11-30T22:38:27+00:00",
+        "checked": "2026-12-07T22:54:21+00:00",
         "status": 200,
         "content_type": "application/json",
-        "length_header": "1652",
-        "ms": 317,
-        "bytes_read": 1652,
+        "length_header": "1641",
+        "ms": 6400,
+        "bytes_read": 1641,
         "ok": true,
         "known_broken": null
       },
       "by-date": {
         "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=created_at_i%3E1700000000&hitsPerPage=1",
-        "checked": "2026-11-30T22:38:29+00:00",
+        "checked": "2026-12-07T22:54:29+00:00",
         "status": 200,
         "content_type": "application/json",
-        "length_header": "1241",
-        "ms": 242,
-        "bytes_read": 1241,
+        "length_header": "1285",
+        "ms": 5601,
+        "bytes_read": 1285,
         "ok": true,
         "known_broken": null
       }
@@ -502,22 +525,22 @@
     "huggingface-datasets": {
       "list": {
         "url": "https://huggingface.co/api/datasets?limit=1",
-        "checked": "2026-11-30T22:38:29+00:00",
+        "checked": "2026-12-07T22:54:35+00:00",
         "status": 200,
         "content_type": "application/json; charset=utf-8",
-        "length_header": "1463",
-        "ms": 166,
-        "bytes_read": 1463,
+        "length_header": "1465",
+        "ms": 98,
+        "bytes_read": 1465,
         "ok": true,
         "known_broken": null
       },
       "rows": {
         "url": "https://datasets-server.huggingface.co/rows?dataset=rajpurkar%2Fsquad&config=plain_text&split=train&offset=0&length=1",
-        "checked": "2026-11-30T22:38:30+00:00",
+        "checked": "2026-12-07T22:54:35+00:00",
         "status": 200,
         "content_type": "application/json",
         "length_header": "1553",
-        "ms": 221,
+        "ms": 158,
         "bytes_read": 1553,
         "ok": true,
         "known_broken": null
@@ -526,22 +549,22 @@
     "itunes-search": {
       "search": {
         "url": "https://itunes.apple.com/search?term=tennis&entity=software&country=us&limit=2",
-        "checked": "2026-11-30T22:38:30+00:00",
+        "checked": "2026-12-07T22:54:36+00:00",
         "status": 200,
         "content_type": "text/javascript; charset=utf-8",
         "length_header": "18723",
-        "ms": 477,
+        "ms": 406,
         "bytes_read": 18723,
         "ok": true,
         "known_broken": null
       },
       "lookup-by-id": {
         "url": "https://itunes.apple.com/lookup?id=284882215&country=us",
-        "checked": "2026-11-30T22:38:34+00:00",
+        "checked": "2026-12-07T22:54:39+00:00",
         "status": 200,
         "content_type": "text/javascript; charset=utf-8",
-        "length_header": "9760",
-        "ms": 200,
+        "length_header": "9758",
+        "ms": 127,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -550,20 +573,20 @@
     "kaggle-datasets": {
       "datasets-list-keyless": {
         "url": "https://www.kaggle.com/api/v1/datasets/list?search=tennis&page=1",
-        "checked": "2026-11-30T22:38:34+00:00",
+        "checked": "2026-12-07T22:54:40+00:00",
         "status": 200,
         "content_type": "application/json",
-        "ms": 235,
+        "ms": 167,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "datasets-view": {
         "url": "https://www.kaggle.com/api/v1/datasets/view/uciml/iris",
-        "checked": "2026-11-30T22:38:36+00:00",
+        "checked": "2026-12-07T22:54:41+00:00",
         "status": 200,
         "content_type": "application/json",
-        "ms": 243,
+        "ms": 201,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -572,33 +595,33 @@
     "md-imap": {
       "parcel-count-montgomery": {
         "url": "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=JURSCODE%3D%27MONT%27&returnCountOnly=true&f=json",
-        "checked": "2026-11-30T22:38:37+00:00",
+        "checked": "2026-12-07T22:54:42+00:00",
         "status": 200,
         "content_type": "application/json; charset=UTF-8",
         "length_header": "16",
-        "ms": 518,
+        "ms": 543,
         "bytes_read": 16,
         "ok": true,
         "known_broken": null
       },
       "parcel-fields": {
         "url": "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0/query?where=JURSCODE%3D%27MONT%27+AND+YEARBLT+IS+NOT+NULL&outFields=YEARBLT%2CDESCSUBD%2CSDATWEBADR%2CDESCSTYL&returnGeometry=false&resultRecordCount=1&f=json",
-        "checked": "2026-11-30T22:38:39+00:00",
+        "checked": "2026-12-07T22:54:44+00:00",
         "status": 200,
         "content_type": "application/json; charset=UTF-8",
         "length_header": "838",
-        "ms": 741,
+        "ms": 805,
         "bytes_read": 838,
         "ok": true,
         "known_broken": null
       },
       "historic-properties": {
         "url": "https://mdgeodata.md.gov/imap/rest/services/Historic/MD_InventoryHistoricProperties/MapServer/0/query?where=COUNTY%3D%27Montgomery%27&outFields=MIHPNO%2CNam%2CPDFLINK&returnGeometry=false&resultRecordCount=2&f=json",
-        "checked": "2026-11-30T22:38:41+00:00",
+        "checked": "2026-12-07T22:54:46+00:00",
         "status": 200,
         "content_type": "application/json; charset=UTF-8",
         "length_header": "690",
-        "ms": 422,
+        "ms": 460,
         "bytes_read": 690,
         "ok": true,
         "known_broken": null
@@ -607,11 +630,11 @@
     "montgomery-county-gis": {
       "services-root": {
         "url": "https://gis.montgomerycountymd.gov/arcgis/rest/services?f=json",
-        "checked": "2026-11-30T22:38:42+00:00",
+        "checked": "2026-12-07T22:54:47+00:00",
         "status": 206,
         "content_type": "text/html",
         "length_header": "bytes 0-3227/3228",
-        "ms": 241,
+        "ms": 282,
         "bytes_read": 3228,
         "ok": false,
         "why": [
@@ -623,22 +646,22 @@
       },
       "ag-reserve": {
         "url": "https://mcmaps.org/server11/rest/services/Overlays/MCAtlas_Boundaries/MapServer/10/query?where=1%3D1&outFields=ZONE_&returnGeometry=false&resultRecordCount=2&f=json",
-        "checked": "2026-11-30T22:38:42+00:00",
+        "checked": "2026-12-07T22:54:48+00:00",
         "status": 200,
         "content_type": "application/json; charset=UTF-8",
         "length_header": "248",
-        "ms": 293,
+        "ms": 384,
         "bytes_read": 248,
         "ok": true,
         "known_broken": null
       },
       "metro-stations": {
         "url": "https://gis.montgomerycountymd.gov/arcgis/rest/services/General/metro_stations/MapServer/0/query?where=1%3D1&outFields=NAME&returnGeometry=false&f=json",
-        "checked": "2026-11-30T22:38:43+00:00",
+        "checked": "2026-12-07T22:54:49+00:00",
         "status": 206,
         "content_type": "text/html",
         "length_header": "bytes 0-3227/3228",
-        "ms": 220,
+        "ms": 263,
         "bytes_read": 3228,
         "ok": false,
         "why": [
@@ -651,22 +674,22 @@
     "nasa-cmr": {
       "collections-keyword": {
         "url": "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=sea+surface+temperature&page_size=2",
-        "checked": "2026-11-30T22:38:44+00:00",
+        "checked": "2026-12-07T22:54:49+00:00",
         "status": 200,
         "content_type": "application/json;charset=utf-8",
         "length_header": "10983",
-        "ms": 278,
+        "ms": 165,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "granules-short-name": {
         "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=MOD11A1&page_size=1",
-        "checked": "2026-11-30T22:38:46+00:00",
+        "checked": "2026-12-07T22:54:51+00:00",
         "status": 200,
         "content_type": "application/json;charset=utf-8",
-        "length_header": "7519",
-        "ms": 282,
+        "length_header": "7581",
+        "ms": 202,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -675,22 +698,22 @@
     "natural-earth": {
       "countries-110m": {
         "url": "https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip",
-        "checked": "2026-11-30T22:38:46+00:00",
+        "checked": "2026-12-07T22:54:52+00:00",
         "status": 206,
         "content_type": "application/zip",
         "length_header": "bytes 0-2047/214976",
-        "ms": 78,
+        "ms": 75,
         "bytes_read": 2048,
         "ok": true,
         "known_broken": null
       },
       "coastline-50m": {
         "url": "https://naciscdn.org/naturalearth/50m/physical/ne_50m_coastline.zip",
-        "checked": "2026-11-30T22:38:48+00:00",
+        "checked": "2026-12-07T22:54:53+00:00",
         "status": 206,
         "content_type": "application/zip",
         "length_header": "bytes 0-2047/455936",
-        "ms": 75,
+        "ms": 28,
         "bytes_read": 2048,
         "ok": true,
         "known_broken": null
@@ -699,44 +722,44 @@
     "noaa-coops": {
       "latest-water-level": {
         "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&station=8574680&product=water_level&datum=MLLW&units=english&time_zone=gmt&format=json&application=headwaters",
-        "checked": "2026-11-30T22:38:48+00:00",
+        "checked": "2026-12-07T22:54:53+00:00",
         "status": 200,
         "content_type": "application/json;charset=UTF-8",
-        "length_header": "167",
-        "ms": 407,
-        "bytes_read": 167,
+        "length_header": "166",
+        "ms": 202,
+        "bytes_read": 166,
         "ok": true,
         "known_broken": null
       },
       "station-metadata": {
         "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=waterlevels",
-        "checked": "2026-11-30T22:38:50+00:00",
+        "checked": "2026-12-07T22:54:55+00:00",
         "status": 200,
         "content_type": "application/json",
-        "length_header": "779941",
-        "ms": 294,
+        "length_header": "779965",
+        "ms": 268,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "harmonic-constituents": {
         "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8594900/harcon.json?units=english",
-        "checked": "2026-11-30T22:38:52+00:00",
+        "checked": "2026-12-07T22:54:57+00:00",
         "status": 200,
         "content_type": "application/json",
         "length_header": "12517",
-        "ms": 347,
+        "ms": 210,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "harcon-station-list": {
         "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=harcon",
-        "checked": "2026-11-30T22:38:54+00:00",
+        "checked": "2026-12-07T22:54:59+00:00",
         "status": 200,
         "content_type": "application/json",
-        "length_header": "3532029",
-        "ms": 506,
+        "length_header": "3532051",
+        "ms": 625,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -745,43 +768,43 @@
     "noaa-swpc": {
       "k-index": {
         "url": "https://services.swpc.noaa.gov/json/planetary_k_index_1m.json",
-        "checked": "2026-11-30T22:38:55+00:00",
+        "checked": "2026-12-07T22:55:00+00:00",
         "status": 206,
         "content_type": "application/json",
         "length_header": "bytes 0-2047/27925",
-        "ms": 168,
+        "ms": 49,
         "bytes_read": 2048,
         "ok": true,
         "known_broken": null
       },
       "solar-wind-rtsw": {
         "url": "https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json",
-        "checked": "2026-11-30T22:38:56+00:00",
+        "checked": "2026-12-07T22:55:01+00:00",
         "status": 206,
         "content_type": "application/json",
-        "length_header": "bytes 0-2047/2917298",
-        "ms": 35,
+        "length_header": "bytes 0-2047/2322172",
+        "ms": 25,
         "bytes_read": 2048,
         "ok": true,
         "known_broken": null
       },
       "geospace-propagated": {
         "url": "https://services.swpc.noaa.gov/products/geospace/propagated-solar-wind-1-hour.json",
-        "checked": "2026-11-30T22:38:58+00:00",
+        "checked": "2026-12-07T22:55:03+00:00",
         "status": 206,
         "content_type": "application/json",
-        "length_header": "bytes 0-2047/6926",
-        "ms": 39,
+        "length_header": "bytes 0-2047/6971",
+        "ms": 31,
         "bytes_read": 2048,
         "ok": true,
         "known_broken": null
       },
       "retired-plasma-path": {
         "url": "https://services.swpc.noaa.gov/products/solar-wind/plasma-1-day.json",
-        "checked": "2026-11-30T22:38:59+00:00",
+        "checked": "2026-12-07T22:55:04+00:00",
         "status": 404,
         "content_type": "text/html; charset=iso-8859-1",
-        "ms": 162,
+        "ms": 27,
         "bytes_read": 196,
         "ok": false,
         "why": [
@@ -795,22 +818,22 @@
     "nominatim": {
       "forward": {
         "url": "https://nominatim.openstreetmap.org/search?q=Kensington%2C%20Maryland&format=json&limit=1",
-        "checked": "2026-11-30T22:39:00+00:00",
+        "checked": "2026-12-07T22:55:05+00:00",
         "status": 206,
         "content_type": "application/json; charset=utf-8",
         "length_header": "bytes 0-464/465",
-        "ms": 168,
+        "ms": 754,
         "bytes_read": 465,
         "ok": true,
         "known_broken": null
       },
       "reverse": {
         "url": "https://nominatim.openstreetmap.org/reverse?lat=39.029&lon=-77.076&format=json",
-        "checked": "2026-11-30T22:39:01+00:00",
+        "checked": "2026-12-07T22:55:07+00:00",
         "status": 206,
         "content_type": "application/json; charset=utf-8",
         "length_header": "bytes 0-668/669",
-        "ms": 614,
+        "ms": 158,
         "bytes_read": 669,
         "ok": true,
         "known_broken": null
@@ -819,20 +842,20 @@
     "open-meteo": {
       "forecast": {
         "url": "https://api.open-meteo.com/v1/forecast?latitude=39.03&longitude=-77.08&hourly=temperature_2m&forecast_days=1",
-        "checked": "2026-11-30T22:39:02+00:00",
+        "checked": "2026-12-07T22:55:07+00:00",
         "status": 200,
         "content_type": "application/json; charset=utf-8",
-        "ms": 305,
-        "bytes_read": 834,
+        "ms": 31,
+        "bytes_read": 839,
         "ok": true,
         "known_broken": null
       },
       "archive-era5": {
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.03&longitude=-77.08&start_date=1990-07-04&end_date=1990-07-04&daily=temperature_2m_max&timezone=UTC",
-        "checked": "2026-11-30T22:39:03+00:00",
+        "checked": "2026-12-07T22:55:08+00:00",
         "status": 200,
         "content_type": "application/json; charset=utf-8",
-        "ms": 654,
+        "ms": 678,
         "bytes_read": 291,
         "ok": true,
         "known_broken": null
@@ -841,20 +864,20 @@
     "openalex": {
       "works-filter": {
         "url": "https://api.openalex.org/works?filter=is_retracted:true&per-page=1&mailto=tnril@users.noreply.github.com",
-        "checked": "2026-11-30T22:39:04+00:00",
+        "checked": "2026-12-07T22:55:09+00:00",
         "status": 200,
         "content_type": "application/json",
-        "ms": 596,
+        "ms": 715,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "cursor-select": {
         "url": "https://api.openalex.org/works?filter=publication_year:2024&per-page=2&select=doi,cited_by_count,counts_by_year&cursor=*&mailto=tnril@users.noreply.github.com",
-        "checked": "2026-11-30T22:39:06+00:00",
+        "checked": "2026-12-07T22:55:11+00:00",
         "status": 200,
         "content_type": "application/json",
-        "ms": 250,
+        "ms": 273,
         "bytes_read": 2042,
         "ok": true,
         "known_broken": null
@@ -863,20 +886,20 @@
     "openaq": {
       "v3-keyless-refused": {
         "url": "https://api.openaq.org/v3/locations?limit=2",
-        "checked": "2026-11-30T22:39:07+00:00",
+        "checked": "2026-12-07T22:55:11+00:00",
         "status": 401,
         "content_type": "application/json",
-        "ms": 91,
+        "ms": 55,
         "bytes_read": 86,
         "ok": true,
         "known_broken": null
       },
       "v2-retired": {
         "url": "https://api.openaq.org/v2/locations?limit=2",
-        "checked": "2026-11-30T22:39:08+00:00",
+        "checked": "2026-12-07T22:55:13+00:00",
         "status": 410,
         "content_type": "application/json",
-        "ms": 211,
+        "ms": 23,
         "bytes_read": 134,
         "ok": false,
         "why": [
@@ -890,21 +913,21 @@
     "openfec": {
       "candidates-demo-key": {
         "url": "https://api.open.fec.gov/v1/candidates/?api_key=DEMO_KEY&per_page=1",
-        "checked": "2026-11-30T22:39:09+00:00",
+        "checked": "2026-12-07T22:55:13+00:00",
         "status": 206,
         "content_type": "application/json",
         "length_header": "bytes 0-743/744",
-        "ms": 356,
+        "ms": 83,
         "bytes_read": 744,
         "ok": true,
         "known_broken": null
       },
       "schedule-a-needs-filter": {
         "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&per_page=1",
-        "checked": "2026-11-30T22:39:11+00:00",
+        "checked": "2026-12-07T22:55:15+00:00",
         "status": 400,
         "content_type": "application/json",
-        "ms": 79,
+        "ms": 39,
         "bytes_read": 289,
         "ok": true,
         "known_broken": null
@@ -913,21 +936,21 @@
     "openlibrary": {
       "search": {
         "url": "https://openlibrary.org/search.json?q=moby+dick&limit=1",
-        "checked": "2026-11-30T22:39:11+00:00",
+        "checked": "2026-12-07T22:55:15+00:00",
         "status": 200,
         "content_type": "application/json",
         "length_header": "3384",
-        "ms": 789,
+        "ms": 255,
         "bytes_read": 3384,
         "ok": true,
         "known_broken": null
       },
       "isbn-lookup": {
         "url": "https://openlibrary.org/isbn/9780140449136.json",
-        "checked": "2026-11-30T22:39:13+00:00",
+        "checked": "2026-12-07T22:55:17+00:00",
         "status": 200,
         "content_type": "application/json",
-        "ms": 508,
+        "ms": 228,
         "bytes_read": 1701,
         "ok": true,
         "known_broken": null
@@ -936,11 +959,11 @@
     "our-world-in-data": {
       "grapher-csv": {
         "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country.csv?v=1&csvType=full",
-        "checked": "2026-11-30T22:39:14+00:00",
+        "checked": "2026-12-07T22:55:17+00:00",
         "status": 206,
         "content_type": "text/csv",
         "length_header": "bytes 0-4095/856579",
-        "ms": 700,
+        "ms": 387,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -949,10 +972,10 @@
     "overpass": {
       "status": {
         "url": "https://overpass-api.de/api/status",
-        "checked": "2026-11-30T22:39:15+00:00",
+        "checked": "2026-12-07T22:55:18+00:00",
         "status": null,
-        "error": "TimeoutError: The read operation timed out",
-        "ms": 30662,
+        "error": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+        "ms": 337,
         "bytes_read": 0,
         "ok": false,
         "why": [
@@ -964,10 +987,10 @@
       },
       "small-bbox": {
         "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A20%5D%3Bnode(39.025%2C-77.080%2C39.030%2C-77.075)%3Bout%201%3B",
-        "checked": "2026-11-30T22:39:49+00:00",
+        "checked": "2026-12-07T22:55:21+00:00",
         "status": null,
-        "error": "TimeoutError: The read operation timed out",
-        "ms": 30343,
+        "error": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+        "ms": 334,
         "bytes_read": 0,
         "ok": false,
         "why": [
@@ -982,10 +1005,10 @@
     "propublica-apis": {
       "congress-members": {
         "url": "https://api.propublica.org/congress/v1/119/senate/members.json",
-        "checked": "2026-11-30T22:40:19+00:00",
+        "checked": "2026-12-07T22:55:22+00:00",
         "status": 401,
         "content_type": "application/json",
-        "ms": 249,
+        "ms": 115,
         "bytes_read": 26,
         "ok": false,
         "why": [
@@ -997,10 +1020,10 @@
       },
       "campaign-finance-candidates": {
         "url": "https://api.propublica.org/campaign-finance/v1/2024/candidates/search.json?query=smith",
-        "checked": "2026-11-30T22:40:21+00:00",
+        "checked": "2026-12-07T22:55:24+00:00",
         "status": 401,
         "content_type": "application/json",
-        "ms": 165,
+        "ms": 91,
         "bytes_read": 26,
         "ok": false,
         "why": [
@@ -1014,20 +1037,20 @@
     "pubmed-eutilities": {
       "esearch": {
         "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=evidence+synthesis&retmode=json&retmax=1",
-        "checked": "2026-11-30T22:40:22+00:00",
+        "checked": "2026-12-07T22:55:24+00:00",
         "status": 200,
         "content_type": "application/json; charset=UTF-8",
-        "ms": 248,
+        "ms": 188,
         "bytes_read": 366,
         "ok": true,
         "known_broken": null
       },
       "esummary": {
         "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=23245604&retmode=json",
-        "checked": "2026-11-30T22:40:23+00:00",
+        "checked": "2026-12-07T22:55:26+00:00",
         "status": 200,
         "content_type": "application/json; charset=UTF-8",
-        "ms": 365,
+        "ms": 198,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -1036,10 +1059,10 @@
     "retraction-watch": {
       "full-csv": {
         "url": "https://api.labs.crossref.org/data/retractionwatch?tnril@users.noreply.github.com",
-        "checked": "2026-11-30T22:40:24+00:00",
+        "checked": "2026-12-07T22:55:26+00:00",
         "status": 200,
         "content_type": "",
-        "ms": 971,
+        "ms": 803,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -1048,31 +1071,31 @@
     "sec-edgar": {
       "submissions-aapl": {
         "url": "https://data.sec.gov/submissions/CIK0000320193.json",
-        "checked": "2026-11-30T22:40:25+00:00",
+        "checked": "2026-12-07T22:55:27+00:00",
         "status": 200,
         "content_type": "application/json",
-        "ms": 267,
+        "ms": 176,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "xbrl-companyconcept": {
         "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/AccountsPayableCurrent.json",
-        "checked": "2026-11-30T22:40:27+00:00",
+        "checked": "2026-12-07T22:55:29+00:00",
         "status": 200,
         "content_type": "application/json",
         "length_header": "19748",
-        "ms": 269,
+        "ms": 346,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "default-ua-refused": {
         "url": "https://data.sec.gov/submissions/CIK0000320193.json",
-        "checked": "2026-11-30T22:40:29+00:00",
+        "checked": "2026-12-07T22:55:31+00:00",
         "status": 403,
         "content_type": "text/html",
-        "ms": 176,
+        "ms": 143,
         "bytes_read": 4096,
         "ok": false,
         "why": [
@@ -1086,30 +1109,35 @@
     "socrata-portals": {
       "portal-catalog": {
         "url": "https://data.ny.gov/api/views.json?limit=1",
-        "checked": "2026-11-30T22:40:29+00:00",
+        "checked": "2026-12-07T22:55:31+00:00",
         "status": 200,
         "content_type": "application/json; charset=utf-8",
-        "ms": 4120,
+        "ms": 10097,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "soql-query": {
         "url": "https://data.cityofchicago.org/resource/ijzp-q8t2.json?$select=primary_type,count(*)&$group=primary_type&$limit=3",
-        "checked": "2026-11-30T22:40:34+00:00",
-        "status": 200,
+        "checked": "2026-12-07T22:55:42+00:00",
+        "status": 503,
         "content_type": "application/json;charset=utf-8",
-        "ms": 2715,
-        "bytes_read": 134,
-        "ok": true,
+        "ms": 351,
+        "bytes_read": 77,
+        "ok": false,
+        "why": [
+          "status 503, wanted [200, 206]",
+          "body missing 'primary_type'"
+        ],
+        "preview": "{\"message\":\"Service unavailable\",\"errorCode\":\"service-unavailable\",\"data\":{}}",
         "known_broken": null
       },
       "discovery-api": {
         "url": "https://api.us.socrata.com/api/catalog/v1?q=air+quality&limit=1",
-        "checked": "2026-11-30T22:40:37+00:00",
+        "checked": "2026-12-07T22:55:42+00:00",
         "status": 200,
         "content_type": "application/json;charset=utf-8",
-        "ms": 968,
+        "ms": 8163,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
@@ -1118,20 +1146,20 @@
     "spotify-web-api": {
       "api-unauthenticated": {
         "url": "https://api.spotify.com/v1/search?q=abbey&type=album&limit=1",
-        "checked": "2026-11-30T22:40:38+00:00",
+        "checked": "2026-12-07T22:55:51+00:00",
         "status": 401,
         "content_type": "application/json",
-        "ms": 146,
+        "ms": 82,
         "bytes_read": 94,
         "ok": true,
         "known_broken": null
       },
       "token-endpoint": {
         "url": "https://accounts.spotify.com/api/token",
-        "checked": "2026-11-30T22:40:38+00:00",
+        "checked": "2026-12-07T22:55:51+00:00",
         "status": 400,
         "content_type": "application/json",
-        "ms": 87,
+        "ms": 82,
         "bytes_read": 26,
         "ok": true,
         "known_broken": null
@@ -1140,32 +1168,32 @@
     "tennis-open-data": {
       "mcp-repo": {
         "url": "https://api.github.com/repos/JeffSackmann/tennis_MatchChartingProject",
-        "checked": "2026-11-30T22:40:39+00:00",
+        "checked": "2026-12-07T22:55:52+00:00",
         "status": 206,
         "content_type": "application/json; charset=utf-8",
         "length_header": "bytes 0-4095/6118",
-        "ms": 193,
+        "ms": 205,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "tml-year-csv": {
         "url": "https://raw.githubusercontent.com/Tennismylife/TML-Database/master/2026.csv",
-        "checked": "2026-11-30T22:40:39+00:00",
+        "checked": "2026-12-07T22:55:52+00:00",
         "status": 206,
         "content_type": "text/plain; charset=utf-8",
         "length_header": "bytes 0-4095/28551",
-        "ms": 116,
+        "ms": 117,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "sackmann-atp": {
         "url": "https://api.github.com/repos/JeffSackmann/tennis_atp",
-        "checked": "2026-11-30T22:40:40+00:00",
+        "checked": "2026-12-07T22:55:53+00:00",
         "status": 404,
         "content_type": "application/json; charset=utf-8",
-        "ms": 134,
+        "ms": 160,
         "bytes_read": 118,
         "ok": false,
         "why": [
@@ -1179,22 +1207,22 @@
     "tidytuesday": {
       "year-index": {
         "url": "https://api.github.com/repos/rfordatascience/tidytuesday/contents/data/2026",
-        "checked": "2026-11-30T22:40:42+00:00",
+        "checked": "2026-12-07T22:55:55+00:00",
         "status": 206,
         "content_type": "application/json; charset=utf-8",
-        "length_header": "bytes 0-8191/37380",
-        "ms": 139,
+        "length_header": "bytes 0-8191/38157",
+        "ms": 146,
         "bytes_read": 8192,
         "ok": true,
         "known_broken": null
       },
       "week-file": {
         "url": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2018/2018-04-02/us_avg_tuition.xlsx",
-        "checked": "2026-11-30T22:40:43+00:00",
+        "checked": "2026-12-07T22:55:55+00:00",
         "status": 206,
         "content_type": "application/octet-stream",
         "length_header": "bytes 0-2047/23015",
-        "ms": 164,
+        "ms": 138,
         "bytes_read": 2048,
         "ok": true,
         "known_broken": null
@@ -1203,20 +1231,20 @@
     "tmdb": {
       "keyless-refused": {
         "url": "https://api.themoviedb.org/3/configuration",
-        "checked": "2026-11-30T22:40:43+00:00",
+        "checked": "2026-12-07T22:55:56+00:00",
         "status": 401,
         "content_type": "application/json; charset=utf-8",
-        "ms": 146,
+        "ms": 111,
         "bytes_read": 103,
         "ok": true,
         "known_broken": null
       },
       "movie-endpoint-keyless": {
         "url": "https://api.themoviedb.org/3/movie/550",
-        "checked": "2026-11-30T22:40:45+00:00",
+        "checked": "2026-12-07T22:55:58+00:00",
         "status": 401,
         "content_type": "application/json; charset=utf-8",
-        "ms": 103,
+        "ms": 95,
         "bytes_read": 103,
         "ok": true,
         "known_broken": null
@@ -1225,22 +1253,22 @@
     "usaspending": {
       "toptier-agencies": {
         "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/",
-        "checked": "2026-11-30T22:40:45+00:00",
-        "status": 200,
+        "checked": "2026-12-07T22:55:58+00:00",
+        "status": 206,
         "content_type": "application/json",
-        "length_header": "52983",
-        "ms": 201,
+        "length_header": "bytes 0-4095/52983",
+        "ms": 615,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "award-search": {
         "url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
-        "checked": "2026-11-30T22:40:47+00:00",
+        "checked": "2026-12-07T22:56:00+00:00",
         "status": 200,
         "content_type": "application/json",
         "length_header": "846",
-        "ms": 2089,
+        "ms": 5560,
         "bytes_read": 846,
         "ok": true,
         "known_broken": null
@@ -1249,17 +1277,17 @@
     "usgs-earthquakes": {
       "summary-feed": {
         "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson",
-        "checked": "2026-11-30T22:40:49+00:00",
+        "checked": "2026-12-07T22:56:06+00:00",
         "status": 200,
         "content_type": "application/json; charset=utf-8",
-        "ms": 72,
+        "ms": 125,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
       },
       "fdsn-query": {
         "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2025-01-01&endtime=2025-01-03&minmagnitude=5",
-        "checked": "2026-11-30T22:40:51+00:00",
+        "checked": "2026-12-07T22:56:07+00:00",
         "status": 200,
         "content_type": "application/json; charset=utf-8",
         "ms": 66,
@@ -1271,20 +1299,20 @@
     "usgs-water": {
       "instantaneous": {
         "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parameterCd=00060&siteStatus=all",
-        "checked": "2026-11-30T22:40:51+00:00",
+        "checked": "2026-12-07T22:56:08+00:00",
         "status": 200,
         "content_type": "application/json",
-        "ms": 4204,
-        "bytes_read": 2431,
+        "ms": 10374,
+        "bytes_read": 2430,
         "ok": true,
         "known_broken": null
       },
       "daily-values": {
         "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01646500&parameterCd=00060&startDT=2024-01-01&endDT=2024-01-07",
-        "checked": "2026-11-30T22:40:57+00:00",
+        "checked": "2026-12-07T22:56:20+00:00",
         "status": 200,
         "content_type": "application/json",
-        "ms": 10591,
+        "ms": 10355,
         "bytes_read": 3097,
         "ok": true,
         "known_broken": null
@@ -1293,20 +1321,20 @@
     "who-gho": {
       "indicator-list": {
         "url": "https://ghoapi.azureedge.net/api/Indicator?$top=2",
-        "checked": "2026-11-30T22:41:08+00:00",
+        "checked": "2026-12-07T22:56:30+00:00",
         "status": 200,
         "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
-        "ms": 651,
+        "ms": 890,
         "bytes_read": 321,
         "ok": true,
         "known_broken": null
       },
       "life-expectancy-filtered": {
         "url": "https://ghoapi.azureedge.net/api/WHOSIS_000001?$filter=SpatialDim%20eq%20%27USA%27%20and%20TimeDim%20eq%202019",
-        "checked": "2026-11-30T22:41:10+00:00",
+        "checked": "2026-12-07T22:56:33+00:00",
         "status": 200,
         "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
-        "ms": 960,
+        "ms": 1807,
         "bytes_read": 1863,
         "ok": true,
         "known_broken": null
@@ -1315,11 +1343,11 @@
     "wikidata": {
       "sparql": {
         "url": "https://query.wikidata.org/sparql?query=SELECT%20%3Fs%20WHERE%20%7B%3Fs%20wdt%3AP31%20wd%3AQ3918%7D%20LIMIT%201&format=json",
-        "checked": "2026-11-30T22:41:11+00:00",
+        "checked": "2026-12-07T22:56:35+00:00",
         "status": 206,
         "content_type": "application/sparql-results+json;charset=utf-8",
         "length_header": "bytes 0-194/195",
-        "ms": 247,
+        "ms": 133,
         "bytes_read": 195,
         "ok": true,
         "known_broken": null
@@ -1328,43 +1356,48 @@
     "wikimedia-pageviews": {
       "per-article": {
         "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Tennis/daily/20250101/20250107",
-        "checked": "2026-11-30T22:41:12+00:00",
+        "checked": "2026-12-07T22:56:35+00:00",
         "status": 200,
         "content_type": "application/json; charset=utf-8",
         "length_header": "1012",
-        "ms": 179,
+        "ms": 130,
         "bytes_read": 1012,
         "ok": true,
         "known_broken": null
       },
       "top-articles": {
         "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/2025/01/01",
-        "checked": "2026-11-30T22:41:13+00:00",
-        "status": 200,
-        "content_type": "application/json; charset=utf-8",
-        "ms": 234,
-        "bytes_read": 4096,
-        "ok": true,
+        "checked": "2026-12-07T22:56:37+00:00",
+        "status": 404,
+        "content_type": "application/problem+json",
+        "ms": 151,
+        "bytes_read": 325,
+        "ok": false,
+        "why": [
+          "status 404, wanted [200, 206]",
+          "body missing 'articles'"
+        ],
+        "preview": "{\"detail\":\"The date(s) you used are valid, but we either do not have data for those date(s), or the project you asked for is not loaded yet. Please check documentation for more information\",\"method\":\"get\",\"status\":404,\"title\":\"Not Found\",\"type\":\"about:blank\",\"uri\":\"/metrics/pagev",
         "known_broken": null
       }
     },
     "world-bank": {
       "indicator": {
         "url": "https://api.worldbank.org/v2/country/US/indicator/NY.GDP.MKTP.CD?format=json&per_page=2",
-        "checked": "2026-11-30T22:41:14+00:00",
+        "checked": "2026-12-07T22:56:37+00:00",
         "status": 200,
         "content_type": "application/json;charset=utf-8",
-        "ms": 81,
+        "ms": 66,
         "bytes_read": 513,
         "ok": true,
         "known_broken": null
       },
       "indicator-list": {
         "url": "https://api.worldbank.org/v2/indicator?format=json&per_page=1",
-        "checked": "2026-11-30T22:41:15+00:00",
+        "checked": "2026-12-07T22:56:39+00:00",
         "status": 200,
         "content_type": "application/json;charset=utf-8",
-        "ms": 42,
+        "ms": 47,
         "bytes_read": 465,
         "ok": true,
         "known_broken": null
@@ -1373,11 +1406,11 @@
     "zenodo": {
       "records-search": {
         "url": "https://zenodo.org/api/records?q=sea+level&size=1",
-        "checked": "2026-11-30T22:41:16+00:00",
+        "checked": "2026-12-07T22:56:39+00:00",
         "status": 200,
         "content_type": "application/json",
-        "length_header": "12332",
-        "ms": 1652,
+        "length_header": "12333",
+        "ms": 701,
         "bytes_read": 4096,
         "ok": true,
         "known_broken": null
